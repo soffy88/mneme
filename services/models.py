@@ -1436,6 +1436,75 @@ class KnowledgeUnit(Base):
     verified: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
 
 
+class PrereqEdge(Base):
+    """先修边工作台（P1）：边级审核流的载体，与 knowledge_units 的双列
+    JSONB（prerequisites / soft_prerequisites）并存——双列是既有消费者的
+    发布形态，本表承载 reason / source / review_status 与约简、校验的中间
+    状态；只有 review_status='approved' 的边才发布回双列进学生端诊断。
+    ku_id / prerequisite_ku_id 均为 KU id（FK 只在 DB 层，不在此声明）。
+    """
+
+    __tablename__ = "prereq_edge"
+    __table_args__ = (
+        UniqueConstraint("ku_id", "prerequisite_ku_id", name="uq_prereq_edge_pair"),
+        CheckConstraint("strength IN ('hard','soft')", name="ck_prereq_edge_strength"),
+        CheckConstraint(
+            "review_status IN ('draft','auto_checked','approved')",
+            name="ck_prereq_edge_review_status",
+        ),
+        Index("ix_prereq_edge_prerequisite", "prerequisite_ku_id"),
+        Index("ix_prereq_edge_review_status", "review_status"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    ku_id: Mapped[str] = mapped_column(String(100), nullable=False)
+    prerequisite_ku_id: Mapped[str] = mapped_column(String(100), nullable=False)
+    strength: Mapped[str] = mapped_column(String(10), server_default=text("'hard'"))
+    reason: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    source: Mapped[str] = mapped_column(String(30), server_default=text("'existing'"))
+    review_status: Mapped[str] = mapped_column(
+        String(20), server_default=text("'draft'")
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("now()")
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("now()")
+    )
+
+
+class KuAlias(Base):
+    """legacy KU id → 规范 KU id 的映射/退役审计表（P1）。
+
+    legacy_source 取 ctsf / cnmath / canonical_rename；canonical_id 为空
+    表示该 legacy 行确认无对应、退役。status 只有 approved 的行才参与
+    掌握度迁移；自动生成的行 status='auto'，不直接生效。
+    """
+
+    __tablename__ = "ku_alias"
+    __table_args__ = (
+        UniqueConstraint("legacy_id", "canonical_id", name="uq_ku_alias_pair"),
+        Index("ix_ku_alias_legacy", "legacy_id"),
+        Index("ix_ku_alias_canonical", "canonical_id"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    legacy_id: Mapped[str] = mapped_column(String(120), nullable=False)
+    legacy_source: Mapped[str] = mapped_column(String(30), nullable=False)
+    canonical_id: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
+    match_method: Mapped[str] = mapped_column(String(30), nullable=False)
+    confidence: Mapped[str] = mapped_column(String(10), nullable=False)
+    group_id: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    status: Mapped[str] = mapped_column(String(20), server_default=text("'auto'"))
+    note: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("now()")
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("now()")
+    )
+
+
 # U.19 英语习得型范式：词汇 FSRS + 分级泛读（i+1）。地基与数学/物理不同——
 # 英语当前零 KU/零词汇表/零分级读物，词频/难度分档均从下方同一份 Simple English
 # Wikipedia 语料库（CC BY-SA 4.0，见 source_url 溯源）自行统计得出，不依赖许可不明的
