@@ -234,6 +234,16 @@ def main() -> int:
         missing = pkg_canon_ids - db_ids
         print(f"[INFO] 规范集包 units={len(pkg_canon_ids)} DB 规范行={count_canon(cur)} "
               f"包有 DB 无={len(missing)}")
+        # 已对齐判定必须先于待补导断言：对齐后包内 5 个旧编号 id 在 DB 已改名/合并，
+        # 故 missing 恒为这 5 个旧 id，不再是 14 个待补导 id。
+        _grade0 = q(cur, "SELECT grade FROM textbooks WHERE id='renjiao-math-g10-a'")[0][0]
+        if (count_canon(cur) == 2402 and _grade0 == "G10"
+                and missing == set(RENAME_MAP) | {MERGE_OLD}
+                and all(uid in db_ids for uid in RENAME_MAP.values())
+                and MERGE_KEEP in db_ids):
+            print("ALREADY_APPLIED：规范集已为 2402 行、旧 id 已清、grade 已为 G10，无需写入。")
+            conn.rollback()
+            return 0
         if missing != EXPECTED_MISSING:
             print(f"[ERROR] 待补导集合与 P1 预期不一致：多出 {sorted(missing - EXPECTED_MISSING)} "
                   f"少了 {sorted(EXPECTED_MISSING - missing)}")
@@ -263,13 +273,6 @@ def main() -> int:
         grade_before = q(cur, "SELECT grade FROM textbooks WHERE id='renjiao-math-g10-a'")[0][0]
         print(f"[INFO] renjiao-math-g10-a grade（改前）：{grade_before!r}")
 
-        already = (count_canon(cur) == 2402 and not missing and not missing_clusters
-                   and all(not v for v in old_present.values())
-                   and grade_before == "G10")
-        if already:
-            print("ALREADY_APPLIED：规范集已为 2402 行、旧 id 已清、grade 已为 G10，无需写入。")
-            conn.rollback()
-            return 0
         if not args.apply:
             print("[DRY-RUN] 只读结束，未写库。--apply 才执行单事务写入。")
             conn.rollback()
