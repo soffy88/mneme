@@ -326,7 +326,6 @@ def main() -> int:
                     if cur.rowcount:
                         print(f"[APPLY] {table}.{col} {old} -> {new} rows={cur.rowcount}")
             elif kind == "array":
-                rows = q(cur, f"SELECT id, {col} FROM {table} WHERE {col}::text LIKE '%renjiao-math-g10-a-ku00%'")
                 # knowledge_units 的主键列也是 id；其余表用 ctid 定位更稳妥，统一用行标识重查
                 rows = q(cur, f"SELECT ctid, {col} FROM {table} WHERE {col}::text LIKE %s",
                          ("%renjiao-math-g10-a-ku00%",))
