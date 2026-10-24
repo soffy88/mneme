@@ -21,7 +21,10 @@ units 全集 2,403，减 g10-a 内 1 组同名重复合并 = 2,402 个 KU。
 引用点清单（dry-run 全库 text/jsonb 列扫描实证，仅以下 live 列命中）：
   knowledge_units.prerequisites / soft_prerequisites / related_kus（JSON 数组）
   ku_chunk_matches.ku_id（标量；真 FK 指向 knowledge_units.id，UPDATE NO ACTION、
-    DELETE CASCADE——故必须先改 chunk 引用再改名/删行，否则删 ku003 会级联丢记录）
+    DELETE CASCADE——故必须先改 chunk 引用再改名/删行，否则删 ku003 会级联丢记录；
+    另：FK 为即时检查，先改 chunk 引用时目标 slug 行尚不存在、先改 KU 主键时
+    旧 chunk 引用又悬空，两种顺序都过不了 FK——因此在同一事务内先 DROP 该 FK、
+    做完改名/改指/删行后再原样 ADD 回来（ADD 时即全表校验），回滚即恢复原约束）
   learning_events.knowledge_refs（JSON 数组）
   question_records.kc_ids（JSON 数组）
   wrong_questions.knowledge_points（JSON 对象，键为 KU id）
@@ -318,7 +321,14 @@ def main() -> int:
                  u["verified"] if u.get("verified") is not None else False))
             print(f"[APPLY] unit +{uid} rowcount={cur.rowcount}")
 
-        # 3. 同步全部 live 引用点（先于改名/删行；ku_chunk FK 为 NO ACTION，删 ku003 为 CASCADE）
+        # 3a. 事务内暂 drop ku_chunk FK（即时检查使改名/改指无法分步完成；见文件头说明）
+        fkdef = q(cur, "SELECT pg_get_constraintdef(oid) FROM pg_constraint "
+                        "WHERE conname='ku_chunk_matches_ku_id_fkey'")[0][0]
+        print(f"[APPLY] ku_chunk FK 定义（改前）：{fkdef}")
+        assert "REFERENCES knowledge_units(id)" in fkdef and "ku_id" in fkdef
+        cur.execute("ALTER TABLE ku_chunk_matches DROP CONSTRAINT ku_chunk_matches_ku_id_fkey")
+        print("[APPLY] 事务内 DROP ku_chunk_matches_ku_id_fkey（提交/回滚后恢复）")
+        # 3. 同步全部 live 引用点（先于改名/删行；删 ku003 为 CASCADE，故引用须先改指）
         for table, col, kind in REF_COLUMNS:
             if kind == "scalar":
                 for old, new in REF_MAP.items():
@@ -368,6 +378,10 @@ def main() -> int:
         print(f"[APPLY] DELETE ku003 rows={cur.rowcount}")
         assert cur.rowcount == 1
 
+        # 5b. 原样加回 ku_chunk FK（ADD 时即全表校验，不通过则整事务回滚）
+        cur.execute("ALTER TABLE ku_chunk_matches ADD CONSTRAINT ku_chunk_matches_ku_id_fkey "
+                    "FOREIGN KEY (ku_id) REFERENCES knowledge_units(id)")
+        print("[APPLY] 加回 ku_chunk_matches_ku_id_fkey（全表校验通过）")
         # 6. grade 归一（仅 g10-a 这一行）
         cur.execute("UPDATE textbooks SET grade='G10' WHERE id='renjiao-math-g10-a' AND grade='高一'")
         print(f"[APPLY] textbooks grade 高一->G10 rows={cur.rowcount}")
