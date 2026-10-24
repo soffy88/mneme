@@ -332,6 +332,18 @@ def main() -> int:
         for table, col, kind in REF_COLUMNS:
             if kind == "scalar":
                 for old, new in REF_MAP.items():
+                    if table == "ku_chunk_matches" and old == MERGE_OLD:
+                        # 合并特例：ku_chunk_matches 有唯一索引 (ku_id, rank)，且每 KU
+                        # 恰为 top-3；ku003 的 rank 1/2/3 与保留 slug 行全撞，无法改指。
+                        # 取舍（与保留 KU 行字段不动一致）：删 ku003 的 3 条 chunk 记录，
+                        # 保留 slug 行的 3 条原样不动；被删记录见备份 dump，可恢复。
+                        cur.execute(f"DELETE FROM {table} WHERE {col}=%s", (old,))
+                        print(f"[APPLY] {table}.{col} DELETE merge-old {old} rows={cur.rowcount}")
+                        continue
+                    if table == "ku_chunk_matches":
+                        clash = q(cur, f"SELECT count(*) FROM {table} WHERE {col}=%s AND rank IN "
+                                       f"(SELECT rank FROM {table} WHERE {col}=%s)", (new, old))[0][0]
+                        assert clash == 0, f"{table} 改指 rank 碰撞 {old}->{new}，拒绝写入"
                     cur.execute(f"UPDATE {table} SET {col}=%s WHERE {col}=%s", (new, old))
                     if cur.rowcount:
                         print(f"[APPLY] {table}.{col} {old} -> {new} rows={cur.rowcount}")
