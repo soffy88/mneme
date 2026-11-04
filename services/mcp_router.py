@@ -2315,13 +2315,20 @@ def _prereq_call(fn: Any, *args: Any, **kwargs: Any) -> Any:
         raise HTTPException(status_code=400, detail=str(e)) from e
 
 
+# 先修诊断工具（SearchMathTopic / GetMathTopic / StartPrereqDiagnosis /
+# SubmitPrereqDiagnosisAnswer）：题库与知识点来源 cn-math-taxonomy（xiaoyang111222），
+# CC BY-NC 4.0，https://github.com/xiaoyang111222/cn-math-taxonomy 。
+
+
 def tool_search_math_topic(q: str, limit: int = 10) -> dict:
+    """搜知识点。题库来源：cn-math-taxonomy，CC BY-NC 4.0。"""
     from services import prereq_diagnosis_service as pds
 
     return {"topics": pds.search_topic(q, limit)}
 
 
 def tool_get_math_topic(topic_id: str, recursive_prereqs: bool = False) -> dict:
+    """取知识点详情。题库来源：cn-math-taxonomy，CC BY-NC 4.0。"""
     from services import prereq_diagnosis_service as pds
 
     topic = _prereq_call(pds.get_topic, topic_id)
@@ -2331,6 +2338,7 @@ def tool_get_math_topic(topic_id: str, recursive_prereqs: bool = False) -> dict:
 
 
 def tool_start_prereq_diagnosis(targets: list[str], limit: Optional[int] = None) -> dict:
+    """开始先修诊断会话。题库来源：cn-math-taxonomy，CC BY-NC 4.0。"""
     from services import prereq_diagnosis_service as pds
 
     return _prereq_call(pds.start, targets, limit=limit)
@@ -2339,7 +2347,7 @@ def tool_start_prereq_diagnosis(targets: list[str], limit: Optional[int] = None)
 def tool_submit_prereq_diagnosis_answer(
     session: dict, answer: Optional[str] = None, result: Optional[str] = None
 ) -> dict:
-    """纯诊断推进（不碰 DB）。带 DB 的学生作答走 submit_prereq_answer_with_writeback。"""
+    """纯诊断推进（不碰 DB）。带 DB 的学生作答走 submit_prereq_answer_with_writeback。题库来源：cn-math-taxonomy，CC BY-NC 4.0。"""
     from services import prereq_diagnosis_service as pds
 
     return _prereq_call(pds.answer, session, answer, result)

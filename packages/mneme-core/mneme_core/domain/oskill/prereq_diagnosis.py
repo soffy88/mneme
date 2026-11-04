@@ -4,6 +4,10 @@
 （createSession / pickQuestion / applyAnswer / nextItem / replay / summarize / layout），
 CC BY-NC 4.0，https://github.com/xiaoyang111222/cn-math-taxonomy 。
 
+改动标示：仅作语言翻译（JavaScript → Python）与结构适配：会话保持为可 JSON 序列化的纯数据
+（与上游 JS 会话结构字节级兼容）由调用方保存，图/判题组合改调 oprim 模块，掌握度回写
+交由服务层；会话状态机逻辑未改。
+
 每个知识点最多 2 题：
   - 第一题对 -> 掌握（mastered/direct），并把所有尚未判定的祖先记为掌握（inferred），跳过；
   - 第一题错/不会 -> 再出一道同级或更容易的题：

@@ -5,6 +5,9 @@
 parseChapter / resolveTargets），CC BY-NC 4.0，
 https://github.com/xiaoyang111222/cn-math-taxonomy 。
 
+改动标示：仅作语言翻译（JavaScript → Python）与输入组装适配（dict 输入可由 KnowledgeUnit
+行或快照 JSON 组装）；图算法逻辑未改。
+
 输入是与上游同构的 topics / deps / questions 列表（dict）；服务层可以从
 ``KnowledgeUnit``（cnmath:* 行的 prerequisites / soft_prerequisites /
 rich_content）或 ``data/cn_math_taxonomy/*.json`` 组装出来。Pure functions, no IO。

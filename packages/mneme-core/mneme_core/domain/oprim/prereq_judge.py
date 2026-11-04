@@ -4,6 +4,9 @@
 （judgeQuestion / judgeAnswer / normalizeText），CC BY-NC 4.0，
 https://github.com/xiaoyang111222/cn-math-taxonomy 。
 
+改动标示：仅作语言翻译（JavaScript → Python），并在模块说明中明确适用范围（只比对题库
+自带的参考答案）；判题规则逻辑未改。
+
 只在"可靠"时给 correct / wrong，其余一律 ``manual``（交学生对照参考答案自评）：
   - choice  比字母（也接受选项文字）
   - numeric 数值等价（整数/小数/分数/带分数/百分数/角度/单位/坐标/多答案）

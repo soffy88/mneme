@@ -37,6 +37,14 @@ DATA_DIR = os.getenv(
 _PUBLIC_Q_FIELDS = ("id", "topicId", "difficulty", "type", "prompt", "choices", "unordered")
 
 
+# 诊断响应的固定来源块：题库与知识点来自上游快照（CC BY-NC 4.0）；P4 切换后改为自有数据集声明。
+SOURCE = {
+    "name": "cn-math-taxonomy",
+    "url": "https://github.com/xiaoyang111222/cn-math-taxonomy",
+    "license": "CC BY-NC 4.0",
+}
+
+
 class PrereqDiagnosisError(ValueError):
     """输入错误（未知知识点、会话损坏等）；路由层转 400/404。"""
 
@@ -203,8 +211,8 @@ def start(targets: list[str], *, limit: int | None = None, seed: str | None = No
                                     seed=seed or secrets.token_hex(8))
     except ValueError as e:
         raise PrereqDiagnosisError(str(e)) from e
-    return {"session": session, "next": _public_item(pd.next_item(graph(), session)),
-            "report": _report(session)}
+    return {"session": session, "source": SOURCE,
+            "next": _public_item(pd.next_item(graph(), session)), "report": _report(session)}
 
 
 def answer(session: Any, user_answer: Any = None, result: str | None = None) -> dict[str, Any]:
@@ -234,6 +242,7 @@ def answer(session: Any, user_answer: Any = None, result: str | None = None) -> 
         }
     return {
         "session": new,
+        "source": SOURCE,
         "applied": out["applied"],
         "answered": answered,
         "needs_self_assessment": bool(out.get("needs_self_assessment")),

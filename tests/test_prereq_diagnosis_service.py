@@ -117,3 +117,14 @@ def test_diagnosis_never_touches_mastery_write_path():
                 mods = [a.name for a in node.names] + ([node.module] if isinstance(node, ast.ImportFrom) and node.module else [])
                 for m in mods:
                     assert not any(b in m for b in banned), f"{f.name} imports {m}"
+
+
+def test_diagnosis_responses_carry_source_block():
+    r = tool_start_prereq_diagnosis(["cnmath:cnm_221"])
+    assert r["source"] == {
+        "name": "cn-math-taxonomy",
+        "url": "https://github.com/xiaoyang111222/cn-math-taxonomy",
+        "license": "CC BY-NC 4.0",
+    }
+    r2 = tool_submit_prereq_diagnosis_answer(r["session"], result="correct")
+    assert r2["source"] == r["source"]
