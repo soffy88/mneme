@@ -9439,6 +9439,28 @@
       "source_excerpt": null,
       "ai_generated": true,
       "verified": true
+    },
+    {
+      "id": "renjiao-math-g10-a-ku-平面内两点间距离公式",
+      "textbook_id": "renjiao-math-g10-a",
+      "cluster_id": "renjiao-math-g10-a-kc-两角差的余弦公式",
+      "name": "平面内两点间距离公式",
+      "description": "理解平面内两点间距离公式，知道两点间的距离由横、纵坐标之差的平方和开平方得到；会用公式计算平面内两点间的距离。",
+      "prerequisites": [],
+      "related_kus": [],
+      "difficulty": 0.3,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "concept",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": null,
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
     }
   ]
 }

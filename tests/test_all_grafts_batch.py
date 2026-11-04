@@ -499,13 +499,13 @@ async def test_migration_upgrades_to_single_head():
     )
     cfg = Config(str(REPO_ROOT / "alembic.ini"))
     script = ScriptDirectory.from_config(cfg)
-    assert tuple(script.get_heads()) == ("phy1a2b3c4d5e",)
+    assert tuple(script.get_heads()) == ("prq1a2b3c4d5",)
     assert script.get_revision("all1a2b3c4d5e").down_revision == "tfg1a2b3c4d5e"
     assert script.get_revision("wnb1a2b3c4d5e").down_revision == "all1a2b3c4d5e"
-    assert script.get_revision("phy1a2b3c4d5e").down_revision == "wnb1a2b3c4d5e"
+    assert script.get_revision("prq1a2b3c4d5").down_revision == "phy1a2b3c4d5e"
     from services.routers.health import EXPECTED_MIGRATION_HEAD
 
-    assert EXPECTED_MIGRATION_HEAD == "phy1a2b3c4d5e"
+    assert EXPECTED_MIGRATION_HEAD == "prq1a2b3c4d5"
 
     def _alembic(*args):
         env = dict(os.environ)
@@ -550,6 +550,8 @@ async def test_migration_upgrades_to_single_head():
                 "animated_explanation_specs",
                 "physics_models",
                 "physics_practice_items",
+                "prereq_edge",
+                "ku_alias",
             ):
                 await conn.execute(f"DROP TABLE IF EXISTS {table} CASCADE")
             await conn.execute("DELETE FROM alembic_version")
@@ -577,7 +579,7 @@ async def test_migration_upgrades_to_single_head():
             )
         finally:
             await conn.close()
-        assert version == "phy1a2b3c4d5e"
+        assert version == "prq1a2b3c4d5"
         assert len(tables) == 9, [dict(r) for r in tables]
         assert has_index == "ix_study_tasks_student_due"
         _alembic("downgrade", "tfg1a2b3c4d5e")

@@ -5751,6 +5751,50 @@
       "source_excerpt": null,
       "ai_generated": true,
       "verified": true
+    },
+    {
+      "id": "RENJIAO-G12-MATH-A-SBX3-ku-t分布",
+      "textbook_id": "RENJIAO-G12-MATH-A-SBX3",
+      "cluster_id": "RENJIAO-G12-MATH-A-SBX3-kc-一元线性回归模型的建立与检验",
+      "name": "t分布",
+      "description": "了解t分布的概念，知道t分布是统计推断中用于小样本检验的连续型分布，其形态由自由度决定；理解t分布在回归系数显著性检验中的作用。",
+      "prerequisites": [],
+      "related_kus": [],
+      "difficulty": 0.3,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "concept",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": null,
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    },
+    {
+      "id": "RENJIAO-G12-MATH-A-SBX3-ku-F分布",
+      "textbook_id": "RENJIAO-G12-MATH-A-SBX3",
+      "cluster_id": "RENJIAO-G12-MATH-A-SBX3-kc-一元线性回归模型的建立与检验",
+      "name": "F分布",
+      "description": "了解F分布的概念，知道F分布是两个独立卡方变量比值的分布，其形态由两组自由度决定；理解F分布在线性关系显著性检验中的作用。",
+      "prerequisites": [],
+      "related_kus": [],
+      "difficulty": 0.3,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "concept",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": null,
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
     }
   ]
 }

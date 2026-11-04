@@ -198,6 +198,18 @@
       "name": "白昼时长规律的探究与应用",
       "display_order": 32,
       "description": null
+    },
+    {
+      "id": "RENJIAO-G7-MATH-X-kc-二元一次方程组",
+      "name": "二元一次方程组",
+      "display_order": 33,
+      "description": null
+    },
+    {
+      "id": "RENJIAO-G7-MATH-X-kc-不等式与不等式组",
+      "name": "不等式与不等式组",
+      "display_order": 34,
+      "description": null
     }
   ],
   "units": [
@@ -5532,6 +5544,116 @@
         ],
         "counter_examples": "条形图与直方图容易混淆：条形图各条形之间有空隙，用于分类数据（如不同水果销量）；直方图条形之间无空隙，用于连续数据分组，且横轴表示数值区间。"
       },
+      "provenance": null,
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    },
+    {
+      "id": "RENJIAO-G7-MATH-X-ku-三线八角构图",
+      "textbook_id": "RENJIAO-G7-MATH-X",
+      "cluster_id": "RENJIAO-G7-MATH-X-kc-三线八角",
+      "name": "三线八角构图",
+      "description": "认识两条直线被第三条直线所截形成的三线八角，知道同位角、内错角、同旁内角各自的位置特征；能从复杂图形中指认出这三类角。",
+      "prerequisites": [],
+      "related_kus": [],
+      "difficulty": 0.3,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "concept",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": null,
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    },
+    {
+      "id": "RENJIAO-G7-MATH-X-ku-极差",
+      "textbook_id": "RENJIAO-G7-MATH-X",
+      "cluster_id": "RENJIAO-G7-MATH-X-kc-频数分布与直方图",
+      "name": "极差",
+      "description": "理解极差的概念，知道极差是一组数据中最大值与最小值的差；会计算一组数据的极差，并用极差初步刻画数据的离散程度。",
+      "prerequisites": [],
+      "related_kus": [],
+      "difficulty": 0.3,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "concept",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": null,
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    },
+    {
+      "id": "RENJIAO-G7-MATH-X-ku-二元一次方程组",
+      "textbook_id": "RENJIAO-G7-MATH-X",
+      "cluster_id": "RENJIAO-G7-MATH-X-kc-二元一次方程组",
+      "name": "二元一次方程组",
+      "description": "理解二元一次方程组的概念，知道方程组中两个方程的公共解称为方程组的解；会用代入消元法与加减消元法解简单的二元一次方程组。",
+      "prerequisites": [],
+      "related_kus": [],
+      "difficulty": 0.4,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "procedure",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": null,
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    },
+    {
+      "id": "RENJIAO-G7-MATH-X-ku-不等式组",
+      "textbook_id": "RENJIAO-G7-MATH-X",
+      "cluster_id": "RENJIAO-G7-MATH-X-kc-不等式与不等式组",
+      "name": "不等式组",
+      "description": "理解一元一次不等式组的概念，知道不等式组的解集是各不等式解集的公共部分；会借助数轴确定不等式组的解集并规范书写。",
+      "prerequisites": [],
+      "related_kus": [],
+      "difficulty": 0.3,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "concept",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": null,
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    },
+    {
+      "id": "RENJIAO-G7-MATH-X-ku-解三元一次方程组",
+      "textbook_id": "RENJIAO-G7-MATH-X",
+      "cluster_id": "RENJIAO-G7-MATH-X-kc-二元一次方程组",
+      "name": "解三元一次方程组",
+      "description": "理解三元一次方程组的概念，会用消元法将三元一次方程组转化为二元一次方程组求解；能规范书写消元与求解过程。",
+      "prerequisites": [],
+      "related_kus": [],
+      "difficulty": 0.4,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "procedure",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
       "provenance": null,
       "source_excerpt": null,
       "ai_generated": true,

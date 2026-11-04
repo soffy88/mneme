@@ -210,6 +210,12 @@
       "name": "一元一次方程",
       "display_order": 34,
       "description": "第五章：方程解法、含参讨论与错解辨析"
+    },
+    {
+      "id": "RENJIAO-G7-MATH-S-kc-线段的性质与基本作图",
+      "name": "线段的性质与基本作图",
+      "display_order": 35,
+      "description": null
     }
   ],
   "units": [
@@ -4183,6 +4189,94 @@
         ],
         "counter_examples": "与“位值制”混淆：位值制是进位制的核心（每位有不同权重），但进位制强调“逢基进一”的规则，而位值制更侧重位置权重。"
       },
+      "provenance": null,
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    },
+    {
+      "id": "RENJIAO-G7-MATH-S-ku-两点之间线段最短",
+      "textbook_id": "RENJIAO-G7-MATH-S",
+      "cluster_id": "RENJIAO-G7-MATH-S-kc-线段的性质与基本作图",
+      "name": "两点之间线段最短",
+      "description": "理解两点之间线段最短这一基本事实；能用它解释生活中的最短路径问题，并作为后续最短路径作图问题的依据。",
+      "prerequisites": [],
+      "related_kus": [],
+      "difficulty": 0.3,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "concept",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": null,
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    },
+    {
+      "id": "RENJIAO-G7-MATH-S-ku-作一条线段等于已知线段",
+      "textbook_id": "RENJIAO-G7-MATH-S",
+      "cluster_id": "RENJIAO-G7-MATH-S-kc-线段的性质与基本作图",
+      "name": "作一条线段等于已知线段",
+      "description": "会用圆规和直尺作一条线段等于已知线段，理解作图依据是圆规可以截取与已知线段等长的线段；能按步骤规范完成基本作图。",
+      "prerequisites": [],
+      "related_kus": [],
+      "difficulty": 0.4,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "procedure",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": null,
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    },
+    {
+      "id": "RENJIAO-G7-MATH-S-ku-线段的中点",
+      "textbook_id": "RENJIAO-G7-MATH-S",
+      "cluster_id": "RENJIAO-G7-MATH-S-kc-线段的性质与基本作图",
+      "name": "线段的中点",
+      "description": "理解线段中点的定义，知道中点将线段分成两条相等的线段；会用符号语言表示中点关系，并能进行简单的线段长度计算。",
+      "prerequisites": [],
+      "related_kus": [],
+      "difficulty": 0.3,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "concept",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": null,
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    },
+    {
+      "id": "RENJIAO-G7-MATH-S-ku-一元一次方程的定义",
+      "textbook_id": "RENJIAO-G7-MATH-S",
+      "cluster_id": "RENJIAO-G7-MATH-S-kc-一元一次方程",
+      "name": "一元一次方程的定义",
+      "description": "理解一元一次方程的定义，知道只含一个未知数、未知数的次数是1、等号两边都是整式的方程称为一元一次方程；能判断一个方程是否为一元一次方程。",
+      "prerequisites": [],
+      "related_kus": [],
+      "difficulty": 0.3,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "concept",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
       "provenance": null,
       "source_excerpt": null,
       "ai_generated": true,

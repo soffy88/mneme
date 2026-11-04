@@ -126,6 +126,12 @@
       "name": "三视图的画图与读图",
       "display_order": 20,
       "description": null
+    },
+    {
+      "id": "RENJIAO-G9-MATH-X-kc-锐角三角函数的定义",
+      "name": "锐角三角函数的定义",
+      "display_order": 21,
+      "description": null
     }
   ],
   "units": [
@@ -3792,6 +3798,28 @@
         ],
         "counter_examples": "方位角（如‘东北方向’）是45°的整数倍，不要求精确角度；而方向角必须给出具体锐角度数，如‘北偏东65°’更精确。两者易混淆，但方向角常用于解直角三角形计算距离。"
       },
+      "provenance": null,
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    },
+    {
+      "id": "RENJIAO-G9-MATH-X-ku-锐角三角函数定义",
+      "textbook_id": "RENJIAO-G9-MATH-X",
+      "cluster_id": "RENJIAO-G9-MATH-X-kc-锐角三角函数的定义",
+      "name": "锐角三角函数定义",
+      "description": "在直角三角形中，理解锐角的正弦、余弦、正切的定义，知道它们是锐角大小的函数、由边的比值确定而与三角形大小无关；会根据定义求锐角的三角函数值。",
+      "prerequisites": [],
+      "related_kus": [],
+      "difficulty": 0.3,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "concept",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
       "provenance": null,
       "source_excerpt": null,
       "ai_generated": true,

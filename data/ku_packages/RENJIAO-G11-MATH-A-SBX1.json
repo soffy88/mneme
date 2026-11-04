@@ -7905,6 +7905,116 @@
       "source_excerpt": null,
       "ai_generated": true,
       "verified": true
+    },
+    {
+      "id": "RENJIAO-G11-MATH-A-SBX1-ku-联立方程求解",
+      "textbook_id": "RENJIAO-G11-MATH-A-SBX1",
+      "cluster_id": "RENJIAO-G11-MATH-A-SBX1-kc-抛物线几何性质与证明",
+      "name": "联立方程求解",
+      "description": "理解联立方程求解的含义，知道将直线方程与圆锥曲线方程联立、消元后得到一元二次方程；会通过判别式与根的个数处理交点个数与弦长问题。",
+      "prerequisites": [],
+      "related_kus": [],
+      "difficulty": 0.4,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "procedure",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": null,
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    },
+    {
+      "id": "RENJIAO-G11-MATH-A-SBX1-ku-代数化简",
+      "textbook_id": "RENJIAO-G11-MATH-A-SBX1",
+      "cluster_id": "RENJIAO-G11-MATH-A-SBX1-kc-椭圆的标准方程",
+      "name": "代数化简",
+      "description": "掌握代数化简的基本方法，知道通过移项、合并同类项、去分母、配方等变形把方程化为标准形式；能在求圆锥曲线标准方程的过程中规范地进行代数化简。",
+      "prerequisites": [],
+      "related_kus": [],
+      "difficulty": 0.4,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "method",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": null,
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    },
+    {
+      "id": "RENJIAO-G11-MATH-A-SBX1-ku-解方程组",
+      "textbook_id": "RENJIAO-G11-MATH-A-SBX1",
+      "cluster_id": "RENJIAO-G11-MATH-A-SBX1-kc-求圆的方程的方法",
+      "name": "解方程组",
+      "description": "会解由直线方程与圆的方程组成的方程组，理解方程组的解对应直线与圆的交点坐标；能用代入法求解并检验结果。",
+      "prerequisites": [],
+      "related_kus": [],
+      "difficulty": 0.4,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "procedure",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": null,
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    },
+    {
+      "id": "RENJIAO-G11-MATH-A-SBX1-ku-反射定律",
+      "textbook_id": "RENJIAO-G11-MATH-A-SBX1",
+      "cluster_id": "RENJIAO-G11-MATH-A-SBX1-kc-圆锥曲线的光学性质及应用",
+      "name": "反射定律",
+      "description": "知道反射定律的内容：反射光线、入射光线与法线在同一平面内，反射角等于入射角；能用反射定律解释抛物面等曲面的光学性质。",
+      "prerequisites": [],
+      "related_kus": [],
+      "difficulty": 0.3,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "concept",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": null,
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    },
+    {
+      "id": "RENJIAO-G11-MATH-A-SBX1-ku-通用弦长公式",
+      "textbook_id": "RENJIAO-G11-MATH-A-SBX1",
+      "cluster_id": "RENJIAO-G11-MATH-A-SBX1-kc-抛物线标准方程与基本计算",
+      "name": "通用弦长公式",
+      "description": "掌握弦长公式，知道直线与曲线相交所得弦长可由公式√(1+k²)|x₁−x₂|计算；理解该公式适用于各类圆锥曲线，是弦长计算的通用工具。",
+      "prerequisites": [],
+      "related_kus": [],
+      "difficulty": 0.3,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "concept",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": null,
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
     }
   ]
 }

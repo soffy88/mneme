@@ -7928,6 +7928,72 @@
       "source_excerpt": null,
       "ai_generated": true,
       "verified": false
+    },
+    {
+      "id": "RENJIAO-G8-MATH-X-ku-完全平方数",
+      "textbook_id": "RENJIAO-G8-MATH-X",
+      "cluster_id": "RENJIAO-G8-MATH-X-kc-二次根式的概念与基本性质",
+      "name": "完全平方数",
+      "description": "认识完全平方数，知道一个整数是另一个整数的平方时称为完全平方数；能识别较小的完全平方数，并用于判断二次根式化简中的平方因子。",
+      "prerequisites": [],
+      "related_kus": [],
+      "difficulty": 0.3,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "concept",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": null,
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    },
+    {
+      "id": "RENJIAO-G8-MATH-X-ku-质因数分解",
+      "textbook_id": "RENJIAO-G8-MATH-X",
+      "cluster_id": "RENJIAO-G8-MATH-X-kc-二次根式的概念与基本性质",
+      "name": "质因数分解",
+      "description": "理解质因数的概念，会把一个合数分解质因数；能用质因数分解判断一个数是否含有平方因子，为二次根式化简提供依据。",
+      "prerequisites": [],
+      "related_kus": [],
+      "difficulty": 0.4,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "method",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": null,
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    },
+    {
+      "id": "RENJIAO-G8-MATH-X-ku-代数恒等式证明",
+      "textbook_id": "RENJIAO-G8-MATH-X",
+      "cluster_id": "RENJIAO-G8-MATH-X-kc-二次根式的规律探究与证明",
+      "name": "代数恒等式证明",
+      "description": "理解代数恒等式证明的一般思路，知道用运算律与已有公式进行等式变形；能对二次根式运算中的恒等式给出规范的证明过程。",
+      "prerequisites": [],
+      "related_kus": [],
+      "difficulty": 0.3,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "concept",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": null,
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
     }
   ]
 }

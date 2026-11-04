@@ -494,8 +494,8 @@ async def test_migration_upgrades_to_single_head():
     repo_root = Path(__file__).resolve().parents[1]
     cfg = Config(str(repo_root / "alembic.ini"))
     script = ScriptDirectory.from_config(cfg)
-    assert tuple(script.get_heads()) == ("phy1a2b3c4d5e",)
-    assert script.get_revision("phy1a2b3c4d5e").down_revision == "wnb1a2b3c4d5e"
+    assert tuple(script.get_heads()) == ("prq1a2b3c4d5",)
+    assert script.get_revision("prq1a2b3c4d5").down_revision == "phy1a2b3c4d5e"
     assert script.get_revision("tfg1a2b3c4d5e").down_revision == "f9a1b2c3d4e5"
     assert script.get_revision("all1a2b3c4d5e").down_revision == "tfg1a2b3c4d5e"
     assert script.get_revision("wnb1a2b3c4d5e").down_revision == "all1a2b3c4d5e"
@@ -531,6 +531,8 @@ async def test_migration_upgrades_to_single_head():
         try:
             await conn.execute("DROP TABLE IF EXISTS physics_models CASCADE")
             await conn.execute("DROP TABLE IF EXISTS physics_practice_items CASCADE")
+            await conn.execute("DROP TABLE IF EXISTS prereq_edge CASCADE")
+            await conn.execute("DROP TABLE IF EXISTS ku_alias CASCADE")
             await conn.execute("DROP TABLE IF EXISTS teaching_figure_specs CASCADE")
             await conn.execute("DROP TABLE IF EXISTS video_lesson_specs CASCADE")
             await conn.execute("DROP TABLE IF EXISTS dictation_specs CASCADE")
@@ -570,7 +572,7 @@ async def test_migration_upgrades_to_single_head():
             )
         finally:
             await conn.close()
-        assert version == "phy1a2b3c4d5e"
+        assert version == "prq1a2b3c4d5"
         assert has_models == "physics_models"
         assert has_items == "physics_practice_items"
         assert has_index == "ix_physics_practice_items_model_id"

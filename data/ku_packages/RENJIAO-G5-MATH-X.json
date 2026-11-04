@@ -120,6 +120,12 @@
       "name": "分数加减混合运算与运算律",
       "display_order": 19,
       "description": null
+    },
+    {
+      "id": "RENJIAO-G5-MATH-X-kc-折线统计图",
+      "name": "折线统计图",
+      "display_order": 20,
+      "description": null
     }
   ],
   "units": [
@@ -1645,6 +1651,28 @@
       ],
       "related_kus": [],
       "difficulty": 0.4,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "concept",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": null,
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    },
+    {
+      "id": "RENJIAO-G5-MATH-X-ku-折线统计图",
+      "textbook_id": "RENJIAO-G5-MATH-X",
+      "cluster_id": "RENJIAO-G5-MATH-X-kc-折线统计图",
+      "name": "折线统计图",
+      "description": "认识折线统计图，了解它用点表示数量、用线段的升降反映数量增减变化的特点；会看懂单式折线统计图，能从图中提取信息并描述数量的变化趋势。",
+      "prerequisites": [],
+      "related_kus": [],
+      "difficulty": 0.3,
       "exam_frequency": "mid",
       "question_types": [
         "short_answer"

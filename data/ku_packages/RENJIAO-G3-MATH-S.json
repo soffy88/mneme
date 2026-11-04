@@ -96,6 +96,12 @@
       "name": "分数的应用与拓展",
       "display_order": 15,
       "description": null
+    },
+    {
+      "id": "RENJIAO-G3-MATH-S-kc-时、分、秒的认识",
+      "name": "时、分、秒的认识",
+      "display_order": 16,
+      "description": null
     }
   ],
   "units": [
@@ -1123,6 +1129,28 @@
         ],
         "counter_examples": "24÷6+3 与 24÷(6+3) 结果不同，前者是 7，后者是 24÷9；24÷6×3 是同级运算，应从左往右得 12，而不是 24÷18。"
       },
+      "provenance": null,
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    },
+    {
+      "id": "RENJIAO-G3-MATH-S-ku-秒的认识与量感建立",
+      "textbook_id": "RENJIAO-G3-MATH-S",
+      "cluster_id": "RENJIAO-G3-MATH-S-kc-时、分、秒的认识",
+      "name": "秒的认识与量感建立",
+      "description": "认识时间单位秒，知道秒针走1小格是1秒、1分等于60秒；能结合生活情境感受1秒的长短，会读出钟表上精确到秒的时间。",
+      "prerequisites": [],
+      "related_kus": [],
+      "difficulty": 0.3,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "concept",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
       "provenance": null,
       "source_excerpt": null,
       "ai_generated": true,

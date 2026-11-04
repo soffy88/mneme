@@ -582,12 +582,12 @@ def test_figure_refs_key_shape():
 async def test_migration_upgrades_to_single_head():
     """迁移链单头 + 本迁移 upgrade/downgrade 真跑（克隆库，跑完即删）。
 
-    两点如实记录：① 共享 mneme_test 的版本行现指 prq1a2b3c4d5（其它
-    分支迁移留下的版本行，本分支链内无此 revision），且全链从空库
+    两点如实记录：① 共享 mneme_test 的版本行现指 prq1a2b3c4d5（本分支迁移，
+    rebase 后已入链），且全链从空库
     upgrade 在既有 word-atlas 迁移处已断（建 FSRS 卡表时 vocab_units
     不存在）——均为本迁移之外的既有状态，本次不越界修。② 故本测试克隆
     mneme_test（同一台测试 postgres）为一次性库，删掉固件自建的表后
-    stamp 到父 revision，再走真实 alembic CLI upgrade head（跑 teaching-figure 与 physics 两迁移）
+    stamp 到父 revision，再走真实 alembic CLI upgrade head（跑 tfg/all/wnb/phy/prq 五迁移）
     与 downgrade 回父 revision；绝不碰生产库。
     """
     import os
@@ -613,11 +613,11 @@ async def test_migration_upgrades_to_single_head():
     cfg = Config(str(repo_root / "alembic.ini"))
     script = ScriptDirectory.from_config(cfg)
     # 链已延长：单头现为 physics 迁移（down_revision 已改为 wrong-notebook head）。
-    assert tuple(script.get_heads()) == ("phy1a2b3c4d5e",)
+    assert tuple(script.get_heads()) == ("prq1a2b3c4d5",)
     assert script.get_revision("tfg1a2b3c4d5e").down_revision == "f9a1b2c3d4e5"
     assert script.get_revision("all1a2b3c4d5e").down_revision == "tfg1a2b3c4d5e"
     assert script.get_revision("wnb1a2b3c4d5e").down_revision == "all1a2b3c4d5e"
-    assert script.get_revision("phy1a2b3c4d5e").down_revision == "wnb1a2b3c4d5e"
+    assert script.get_revision("prq1a2b3c4d5").down_revision == "phy1a2b3c4d5e"
 
     def _alembic(*args):
         env = dict(os.environ)
@@ -675,8 +675,9 @@ async def test_migration_upgrades_to_single_head():
             await conn.execute(
                 "DROP TABLE IF EXISTS physics_practice_items CASCADE"
             )
-            # alembic stamp 会先解析当前版本行（prq1a2b3c4d5，链内无此
-            # revision，直接拒）；只在一次性克隆库内直写版本行到父 revision。
+            await conn.execute("DROP TABLE IF EXISTS prereq_edge CASCADE")
+            await conn.execute("DROP TABLE IF EXISTS ku_alias CASCADE")
+            # 克隆库的版本行可能滞后于当前链头；只在一次性克隆库内直写版本行到父 revision。
             await conn.execute("DELETE FROM alembic_version")
             await conn.execute(
                 "INSERT INTO alembic_version VALUES ('f9a1b2c3d4e5')"
@@ -704,7 +705,7 @@ async def test_migration_upgrades_to_single_head():
             )
         finally:
             await conn.close()
-        assert version == "phy1a2b3c4d5e"
+        assert version == "prq1a2b3c4d5"
         assert has_table == "teaching_figure_specs"
         assert has_index == "ix_teaching_figure_specs_ku_id"
         assert has_models == "physics_models"

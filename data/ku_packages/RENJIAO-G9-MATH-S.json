@@ -5601,6 +5601,28 @@
       "source_excerpt": null,
       "ai_generated": true,
       "verified": false
+    },
+    {
+      "id": "RENJIAO-G9-MATH-S-ku-等分圆周",
+      "textbook_id": "RENJIAO-G9-MATH-S",
+      "cluster_id": "RENJIAO-G9-MATH-S-kc-正多边形与圆",
+      "name": "等分圆周",
+      "description": "理解等分圆周的含义，知道将圆周n等分可以得到圆内接正n边形；会用圆的等分解释正多边形与圆的关系。",
+      "prerequisites": [],
+      "related_kus": [],
+      "difficulty": 0.3,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "concept",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": null,
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
     }
   ]
 }

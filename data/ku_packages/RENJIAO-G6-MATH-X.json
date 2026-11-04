@@ -2564,6 +2564,28 @@
       "source_excerpt": null,
       "ai_generated": true,
       "verified": false
+    },
+    {
+      "id": "RENJIAO-G6-MATH-X-ku-数轴初步",
+      "textbook_id": "RENJIAO-G6-MATH-X",
+      "cluster_id": "RENJIAO-G6-MATH-X-kc-负数的概念与表示",
+      "name": "数轴初步",
+      "description": "初步认识数轴，知道在直线上可以用点表示正数、0和负数；能把给定的数在直线上表示出来，并借助直线理解数的顺序与大小关系。",
+      "prerequisites": [],
+      "related_kus": [],
+      "difficulty": 0.3,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "concept",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": null,
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
     }
   ]
 }
