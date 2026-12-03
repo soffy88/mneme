@@ -22,7 +22,9 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from services.auth_deps import get_current_user
+from services.dynamic_figure import verify_dynamic_figure
 from services.models import KnowledgeUnit, TeachingFigureSpec, User
+from services.route_helpers import collect_ref_ids, resolve_known_sets
 from services.teaching_figure import spec_provenance, verify_figure
 
 router = APIRouter(prefix="/v1/teaching-figures", tags=["teaching-figures"])
@@ -32,9 +34,7 @@ class TeachingFigureCreate(BaseModel):
     spec: dict
 
 
-def _public_dict(
-    row: TeachingFigureSpec, textbook_id: Optional[str] = None
-) -> dict:
+def _public_dict(row: TeachingFigureSpec, textbook_id: Optional[str] = None) -> dict:
     return {
         "id": row.id,
         "ku_id": row.ku_id,
@@ -72,9 +72,7 @@ async def create_teaching_figure(
         ku = await db.get(KnowledgeUnit, spec["ku_id"])
     # commit 会过期 ORM 属性：先快照，后面只用快照（socratic 修复同款教训）。
     textbook_id = ku.textbook_id if ku else None
-    result = verify_figure(
-        spec, known_ku_ids={ku.id} if ku is not None else set()
-    )
+    result = verify_figure(spec, known_ku_ids={ku.id} if ku is not None else set())
     if not result.passed:
         raise HTTPException(
             status_code=422,
@@ -85,8 +83,11 @@ async def create_teaching_figure(
             },
         )
     row = TeachingFigureSpec(
-        id=spec_id, ku_id=spec["ku_id"], spec=spec,
-        verified=False, author_id=current_user.id,
+        id=spec_id,
+        ku_id=spec["ku_id"],
+        spec=spec,
+        verified=False,
+        author_id=current_user.id,
     )
     db.add(row)
     await db.commit()
@@ -112,10 +113,14 @@ async def list_teaching_figures(
     textbooks = {}
     if ku_ids:
         kus = (
-            await db.execute(
-                select(KnowledgeUnit).where(KnowledgeUnit.id.in_(ku_ids))
+            (
+                await db.execute(
+                    select(KnowledgeUnit).where(KnowledgeUnit.id.in_(ku_ids))
+                )
             )
-        ).scalars().all()
+            .scalars()
+            .all()
+        )
         textbooks = {k.id: k.textbook_id for k in kus}
     return {
         "items": [_public_dict(r, textbooks.get(r.ku_id)) for r in rows],
@@ -136,6 +141,57 @@ async def get_teaching_figure(
     return _public_dict(row, textbook_id=ku.textbook_id if ku else None)
 
 
+@router.post("/dynamic/verify")
+async def verify_dynamic_figure_endpoint(
+    payload: dict,
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    """POST /v1/teaching-figures/dynamic/verify — stateless GeoGebra 3O
+    dynamic-figure gate (d1-d8: sliders, safe expressions, recomputed
+    readouts, determinism at the extremes). Admin only; nothing is stored.
+
+    This is a separate endpoint, not an extra gate on create/verify: a
+    dynamic figure spec (parameters / readouts) is a different shape from
+    a static teaching-figure spec, so the two cannot share one gate call
+    and existing create/verify behaviour is unchanged.
+    """
+    if not is_admin(current_user):
+        raise HTTPException(status_code=403, detail="仅 admin 可验证动态图规格")
+    spec = payload.get("spec")
+    if not isinstance(spec, dict):
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "message": "规格未通过验证门",
+                "issues": [
+                    {
+                        "field": "spec",
+                        "code": "not_an_object",
+                        "message": "spec must be an object",
+                    }
+                ],
+            },
+        )
+    ku_ids, textbook_ids = collect_ref_ids(spec, "assertions")
+    known_ku, known_textbook = await resolve_known_sets(db, ku_ids, textbook_ids)
+    result = verify_dynamic_figure(
+        spec, known_ku_ids=known_ku, known_textbook_ids=known_textbook
+    )
+    view = {
+        "passed": result.passed,
+        "gates": result.gates,
+        "issues": [vars(i) for i in result.issues],
+        "notes": result.notes,
+    }
+    if not result.passed:
+        raise HTTPException(
+            status_code=422,
+            detail={"message": "规格未通过验证门", **view},
+        )
+    return view
+
+
 @router.post("/{spec_id}/verify")
 async def verify_teaching_figure(
     spec_id: str,
@@ -148,9 +204,7 @@ async def verify_teaching_figure(
     ku = await db.get(KnowledgeUnit, row.ku_id)
     # commit 会过期 ORM 属性：先快照，后面只用快照。
     textbook_id = ku.textbook_id if ku else None
-    result = verify_figure(
-        row.spec, known_ku_ids={ku.id} if ku is not None else set()
-    )
+    result = verify_figure(row.spec, known_ku_ids={ku.id} if ku is not None else set())
     row.verified = result.passed
     row.updated_at = datetime.now(timezone.utc)
     await db.commit()

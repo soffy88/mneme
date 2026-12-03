@@ -1,4 +1,5 @@
 """认知状态 / 掌握度 / 知识单元（自 main 拆出）。"""
+
 from __future__ import annotations
 
 from datetime import datetime
@@ -21,6 +22,11 @@ from services.auth_deps import (
     require_student_access,
 )
 from services.cognitive_service import mastery_overview, process_interaction
+from services.physics_contracts import (
+    aggregate_common_errors,
+    compute_mastery_snapshot,
+)
+from services.route_helpers import is_int, is_number
 from services.feature_flags import PEDAGOGY_FRINGE, pedagogy_enabled
 from services.models import (
     KCMastery,
@@ -147,6 +153,141 @@ async def post_mastery_gate_check(
     return await submit_gate_check(db, student_id, ku_id, req.student_answer)
 
 
+@router.post("/v1/mastery/snapshot/verify")
+async def verify_mastery_snapshot(
+    payload: dict,
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    """POST /v1/mastery/snapshot/verify — stateless AI-physics G2 mastery
+    snapshot gate (mastery != accuracy; named method; evidence floor).
+    Logged-in users; nothing is stored.
+
+    No mastery-publish route exists in this codebase (snapshots are written
+    internally by process_interaction), so the gate is exposed as a verify
+    endpoint: any future publisher must pass a snapshot through here first.
+    A snapshot that fails the gate is 422, never published.
+    """
+    _ = (current_user, db)
+    fields = (
+        "correct",
+        "total",
+        "p_mastery",
+        "evidence_n",
+        "mastery_confirmed",
+        "mastery_source",
+        "mastery_method",
+    )
+    missing = [f for f in fields if f not in payload]
+    if missing:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "message": "掌握度快照缺少必填字段",
+                "issues": [
+                    {
+                        "field": f,
+                        "code": "missing_field",
+                        "message": f"mastery snapshot needs {f}",
+                    }
+                    for f in missing
+                ],
+            },
+        )
+    bad: list[dict[str, str]] = []
+    for f in ("correct", "total", "evidence_n"):
+        if not is_int(payload[f]):
+            bad.append(
+                {"field": f, "code": "bad_type", "message": f"{f} must be an integer"}
+            )
+    p_mastery = payload["p_mastery"]
+    if p_mastery is not None and not is_number(p_mastery):
+        bad.append(
+            {
+                "field": "p_mastery",
+                "code": "bad_type",
+                "message": "p_mastery must be a number or null",
+            }
+        )
+    if not isinstance(payload["mastery_confirmed"], bool):
+        bad.append(
+            {
+                "field": "mastery_confirmed",
+                "code": "bad_type",
+                "message": "mastery_confirmed must be a boolean",
+            }
+        )
+    for f in ("mastery_source", "mastery_method"):
+        if not isinstance(payload[f], str) or not payload[f].strip():
+            bad.append(
+                {
+                    "field": f,
+                    "code": "bad_type",
+                    "message": f"{f} must be a non-empty string",
+                }
+            )
+    if bad:
+        raise HTTPException(
+            status_code=422,
+            detail={"message": "掌握度快照字段类型错误", "issues": bad},
+        )
+    result = compute_mastery_snapshot(
+        correct=payload["correct"],
+        total=payload["total"],
+        p_mastery=p_mastery,
+        evidence_n=payload["evidence_n"],
+        mastery_confirmed=payload["mastery_confirmed"],
+        mastery_source=payload["mastery_source"],
+        mastery_method=payload["mastery_method"],
+    )
+    if not result["passed"]:
+        raise HTTPException(
+            status_code=422,
+            detail={"message": "掌握度快照未通过发布门", **result},
+        )
+    return result
+
+
+@router.post("/v1/mastery/common-errors/verify")
+async def verify_common_errors(
+    payload: dict,
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    """POST /v1/mastery/common-errors/verify — stateless AI-physics G3
+    common-error aggregation gate (recomputed rates, fixed categories,
+    no student identifiers, minimum sample). Logged-in users; nothing is
+    stored. Records below the minimum land in ``suppressed`` and are not
+    published; hard failures (bad counts, rate mismatch, unclassified
+    errors, student identifiers) are 422. No common-error publish route
+    existed, so the gate is exposed as a verify endpoint: publication
+    must pass a record set through here first.
+    """
+    _ = (current_user, db)
+    min_sample = payload.get("min_sample", 5)
+    if not is_int(min_sample) or min_sample < 1:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "message": "共性错题聚合参数错误",
+                "issues": [
+                    {
+                        "field": "min_sample",
+                        "code": "bad_min_sample",
+                        "message": "min_sample must be an integer >= 1",
+                    }
+                ],
+            },
+        )
+    result = aggregate_common_errors(payload.get("records"), min_sample=min_sample)
+    if not result["passed"]:
+        raise HTTPException(
+            status_code=422,
+            detail={"message": "共性错题聚合未通过", **result},
+        )
+    return result
+
+
 @router.get("/v1/mastery/{student_id}")
 async def get_mastery(
     student_id: UUID,
@@ -182,6 +323,7 @@ async def get_mastery(
 
 
 # review-queue → services/routers/review.py
+
 
 @router.get("/v1/ku")
 async def list_kc():
@@ -494,5 +636,3 @@ async def get_kus_by_curriculum_standard(
         "kus": [{"id": ku.id, "name": ku.name} for ku in rows],
         "count": len(rows),
     }
-
-

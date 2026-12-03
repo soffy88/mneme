@@ -24,7 +24,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from services.auth_deps import get_current_user
 from services.models import KnowledgeUnit, PhysicsPracticeItem, User
+from services.physics_contracts import verify_physics_content_admission
 from services.physics_practice import verify_practice_item
+from services.route_helpers import collect_ref_ids, resolve_known_sets
 
 router = APIRouter(prefix="/v1/physics-practice", tags=["physics-practice"])
 
@@ -82,8 +84,11 @@ async def create_physics_practice_item(
         )
     model_name = spec.get("model") if isinstance(spec, dict) else None
     row = PhysicsPracticeItem(
-        id=spec_id, model_id=model_name, spec=spec,
-        verified=False, author_id=current_user.id,
+        id=spec_id,
+        model_id=model_name,
+        spec=spec,
+        verified=False,
+        author_id=current_user.id,
     )
     db.add(row)
     await db.commit()
@@ -118,6 +123,57 @@ async def get_physics_practice_item(
     if not row.verified and not is_admin(current_user):
         raise HTTPException(status_code=404, detail="物理计算题项不存在")
     return _public_dict(row)
+
+
+@router.post("/admission/verify")
+async def verify_physics_admission(
+    payload: dict,
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    """POST /v1/physics-practice/admission/verify — stateless AI-physics G1
+    content-admission gate (ledger / citations / curriculum / formulas /
+    figures / atlas / labels). Admin only; nothing is stored.
+
+    This is a separate endpoint, not an extra gate on create/verify: a
+    practice item spec is model-bound (Atlas parameters, recomputed
+    answers) while an admission spec carries refs, curriculum mapping and
+    a human-reviewed label, so the two shapes cannot share one gate call
+    and existing create/verify behaviour is unchanged.
+    """
+    if not is_admin(current_user):
+        raise HTTPException(status_code=403, detail="仅 admin 可验证物理内容准入")
+    spec = payload.get("spec")
+    if not isinstance(spec, dict):
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "message": "内容未通过准入门",
+                "issues": [
+                    {
+                        "field": "spec",
+                        "code": "not_an_object",
+                        "message": "spec must be an object",
+                    }
+                ],
+            },
+        )
+    ku_ids, textbook_ids = collect_ref_ids(spec, "refs")
+    mapping = spec.get("curriculum_mapping")
+    if isinstance(mapping, dict) and isinstance(mapping.get("textbook_id"), str):
+        textbook_ids.add(mapping["textbook_id"])
+    known_ku, known_textbook = await resolve_known_sets(db, ku_ids, textbook_ids)
+    result = verify_physics_content_admission(
+        spec,
+        known_ku_ids=known_ku,
+        known_textbook_ids=known_textbook,
+    )
+    if not result["passed"]:
+        raise HTTPException(
+            status_code=422,
+            detail={"message": "内容未通过准入门", **result},
+        )
+    return result
 
 
 @router.post("/{item_id}/verify")

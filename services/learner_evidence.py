@@ -506,7 +506,19 @@ def verify_evidence_chain(
                                 str(item.get("message", "ledger gate failed")),
                             )
                         else:
-                            _issue(issues, "e1", "ledger", "ledger_failed", str(item))
+                            if hasattr(item, "to_dict"):
+                                detail = item.to_dict()
+                                _issue(
+                                    issues,
+                                    "e1",
+                                    "ledger",
+                                    str(detail.get("code", "ledger_failed")),
+                                    str(detail.get("message", "ledger gate failed")),
+                                )
+                            else:
+                                _issue(
+                                    issues, "e1", "ledger", "ledger_failed", str(item)
+                                )
 
     return {
         "passed": not issues,
