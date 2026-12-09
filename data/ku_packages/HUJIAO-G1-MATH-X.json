@@ -1,0 +1,163 @@
+{
+  "textbook": {
+    "id": "HUJIAO-G1-MATH-X",
+    "subject": "math",
+    "grade": "G1",
+    "edition": "沪教版",
+    "book_name": "沪教版·数学一年级下册"
+  },
+  "clusters": [
+    {
+      "id": "HUJIAO-G1-MATH-X-kc-综合与实践-时间的初步认识",
+      "name": "综合与实践-时间的初步认识",
+      "display_order": 1,
+      "description": null
+    },
+    {
+      "id": "HUJIAO-G1-MATH-X-kc-综合与实践-数学广场",
+      "name": "综合与实践-数学广场",
+      "display_order": 2,
+      "description": null
+    },
+    {
+      "id": "HUJIAO-G1-MATH-X-kc-综合与实践-20以内数的加减法（二）",
+      "name": "综合与实践-20以内数的加减法（二）",
+      "display_order": 3,
+      "description": null
+    },
+    {
+      "id": "HUJIAO-G1-MATH-X-kc-综合与实践-长度的比较与测量",
+      "name": "综合与实践-长度的比较与测量",
+      "display_order": 4,
+      "description": null
+    },
+    {
+      "id": "HUJIAO-G1-MATH-X-kc-第7单元-复习与关联",
+      "name": "第7单元-复习与关联",
+      "display_order": 5,
+      "description": null
+    }
+  ],
+  "units": [
+    {
+      "id": "HUJIAO-G1-MATH-X-ku-整时-半时",
+      "textbook_id": "HUJIAO-G1-MATH-X",
+      "cluster_id": "HUJIAO-G1-MATH-X-kc-综合与实践-时间的初步认识",
+      "name": "整时、半时",
+      "description": "认识钟面时针分针，分针指12是整时、指6是半时，能读整时和半时。",
+      "prerequisites": [
+        "RENJIAO-G1-MATH-S-ku-11-20各数的认识"
+      ],
+      "related_kus": [],
+      "difficulty": 0.3,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "concept",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": "pansgo_v5 cnm_p286; std cms-2022:1.IP.03; 沪教版 version-mapping-layer; Soffy approved 2026-12-09",
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    },
+    {
+      "id": "HUJIAO-G1-MATH-X-ku-数墙",
+      "textbook_id": "HUJIAO-G1-MATH-X",
+      "cluster_id": "HUJIAO-G1-MATH-X-kc-综合与实践-数学广场",
+      "name": "数墙",
+      "description": "上面一块等于下面相邻两块之和，20以内求未知一块。",
+      "prerequisites": [
+        "RENJIAO-G1-MATH-X-ku-十几减5-4-3-2的计算方法",
+        "RENJIAO-G1-MATH-S-ku-5-4-3-2加几-利用交换律"
+      ],
+      "related_kus": [],
+      "difficulty": 0.3,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "concept",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": "pansgo_v5 cnm_p288; std cms-2022:1.NA.03; 沪教版 version-mapping-layer; Soffy approved 2026-12-09",
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    },
+    {
+      "id": "HUJIAO-G1-MATH-X-ku-组算式",
+      "textbook_id": "HUJIAO-G1-MATH-X",
+      "cluster_id": "HUJIAO-G1-MATH-X-kc-综合与实践-20以内数的加减法（二）",
+      "name": "组算式",
+      "description": "用一组三个数写两道加法两道减法，知加减关系。",
+      "prerequisites": [
+        "RENJIAO-G1-MATH-X-ku-十几减5-4-3-2的计算方法",
+        "RENJIAO-G1-MATH-S-ku-5-4-3-2加几-利用交换律"
+      ],
+      "related_kus": [],
+      "difficulty": 0.4,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "procedure",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": "pansgo_v5 cnm_p289; std cms-2022:1.NA.03; 沪教版 version-mapping-layer; Soffy approved 2026-12-09",
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    },
+    {
+      "id": "HUJIAO-G1-MATH-X-ku-长短-高矮的比较",
+      "textbook_id": "HUJIAO-G1-MATH-X",
+      "cluster_id": "HUJIAO-G1-MATH-X-kc-综合与实践-长度的比较与测量",
+      "name": "长短、高矮的比较",
+      "description": "一端对齐直接比较，不能直接比较时借助第三个物体间接比较。",
+      "prerequisites": [],
+      "related_kus": [],
+      "difficulty": 0.3,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "concept",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": "pansgo_v5 cnm_p291; std cms-2022:1.GG.02; 沪教版 version-mapping-layer; Soffy approved 2026-12-09",
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    },
+    {
+      "id": "HUJIAO-G1-MATH-X-ku-100以内加-减法综合运用",
+      "textbook_id": "HUJIAO-G1-MATH-X",
+      "cluster_id": "HUJIAO-G1-MATH-X-kc-第7单元-复习与关联",
+      "name": "100以内加、减法综合运用",
+      "description": "全册综合点：100以内数的认识、笔算加减法、数量间加减关系，两步计算实际问题。",
+      "prerequisites": [
+        "RENJIAO-G1-MATH-X-ku-比多比少问题"
+      ],
+      "related_kus": [],
+      "difficulty": 0.4,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "application",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": "pansgo_v5 cnm_p297; std cms-2022:1.NA.04; 沪教版 version-mapping-layer; Soffy approved 2026-12-09",
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    }
+  ]
+}

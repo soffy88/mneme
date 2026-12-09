@@ -1,0 +1,41 @@
+{
+  "textbook": {
+    "id": "HUJIAO-G4-MATH-S",
+    "subject": "math",
+    "grade": "G4",
+    "edition": "沪教版",
+    "book_name": "沪教版·数学四年级上册"
+  },
+  "clusters": [
+    {
+      "id": "HUJIAO-G4-MATH-S-kc-综合与实践-整数的四则运算与应用题",
+      "name": "综合与实践-整数的四则运算与应用题",
+      "display_order": 1,
+      "description": null
+    }
+  ],
+  "units": [
+    {
+      "id": "HUJIAO-G4-MATH-S-ku-树状算图与正推逆推",
+      "textbook_id": "HUJIAO-G4-MATH-S",
+      "cluster_id": "HUJIAO-G4-MATH-S-kc-综合与实践-整数的四则运算与应用题",
+      "name": "树状算图与正推逆推",
+      "description": "用树状算图表示连续几步运算，正推与逆推，把文字叙述列成算式。",
+      "prerequisites": [],
+      "related_kus": [],
+      "difficulty": 0.4,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "application",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": "pansgo_v5 cnm_p294; std cms-2022:2.NA.03; 沪教版 version-mapping-layer; Soffy approved 2026-12-09",
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    }
+  ]
+}

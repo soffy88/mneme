@@ -1,0 +1,43 @@
+{
+  "textbook": {
+    "id": "HUJIAO-G2-MATH-X",
+    "subject": "math",
+    "grade": "G2",
+    "edition": "沪教版",
+    "book_name": "沪教版·数学二年级下册"
+  },
+  "clusters": [
+    {
+      "id": "HUJIAO-G2-MATH-X-kc-综合与实践-时间在哪里",
+      "name": "综合与实践-时间在哪里",
+      "display_order": 1,
+      "description": null
+    }
+  ],
+  "units": [
+    {
+      "id": "HUJIAO-G2-MATH-X-ku-读钟面上的时刻",
+      "textbook_id": "HUJIAO-G2-MATH-X",
+      "cluster_id": "HUJIAO-G2-MATH-X-kc-综合与实践-时间在哪里",
+      "name": "读钟面上的时刻",
+      "description": "能读接近整时/半时及分针任意位置的时刻，分针每走1大格是5分。",
+      "prerequisites": [
+        "HUJIAO-G1-MATH-X-ku-整时-半时"
+      ],
+      "related_kus": [],
+      "difficulty": 0.4,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "procedure",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": "pansgo_v5 cnm_p287; std cms-2022:1.IP.03; 沪教版 version-mapping-layer; Soffy approved 2026-12-09",
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    }
+  ]
+}

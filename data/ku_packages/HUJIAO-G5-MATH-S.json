@@ -1,0 +1,43 @@
+{
+  "textbook": {
+    "id": "HUJIAO-G5-MATH-S",
+    "subject": "math",
+    "grade": "G5",
+    "edition": "沪教版",
+    "book_name": "沪教版·数学五年级上册"
+  },
+  "clusters": [
+    {
+      "id": "HUJIAO-G5-MATH-S-kc-综合与实践-因数与倍数",
+      "name": "综合与实践-因数与倍数",
+      "display_order": 1,
+      "description": null
+    }
+  ],
+  "units": [
+    {
+      "id": "HUJIAO-G5-MATH-S-ku-自然数",
+      "textbook_id": "HUJIAO-G5-MATH-S",
+      "cluster_id": "HUJIAO-G5-MATH-S-kc-综合与实践-因数与倍数",
+      "name": "自然数",
+      "description": "0、1、2、3……都是自然数，0是最小的自然数，没有最大的自然数。",
+      "prerequisites": [
+        "RENJIAO-G1-MATH-S-ku-0的认识和加-减法"
+      ],
+      "related_kus": [],
+      "difficulty": 0.3,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "concept",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": "pansgo_v5 cnm_p295; std cms-2022:3.NA.01; 沪教版 version-mapping-layer; Soffy approved 2026-12-09",
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    }
+  ]
+}
