@@ -1,33 +1,42 @@
 """沪教版 v5 点并入边脚本（pansgo 上游 v5，HEAD 6e29635）。
 
-Soffy 2026-12-09 批准：13 个沪教版小学点＋25 条边并入 Mneme 规范集。
-本脚本只写其中可干净映射的 16 条边，source='pansgo_v5'、
-review_status='approved'（批准依据即上述决定；未写 approved 的边
-不在此列）。
+Soffy 2026-12-09 批准：13 个沪教版小学点＋25 条边并入 Mneme 规范集；
+其中 16 条可干净映射（单点对单点）先行写入。2026-12-11 Soffy 再批
+剩余 9 条走 1:N 扇出：上游节级点展开到它覆盖的既有微点，不新建
+知识点、不建节级点、不丢边。本脚本现写全部 37 条边（16＋21 扇出），
+source='pansgo_v5'、review_status='approved'、strength 全 hard。
 
-映射口径：新点用本轮新建的 HUJIAO KU id；已有点按内容在规范集内
-逐一核对到单一 RENJIAO KU id（ku_alias 仅有 5 个 cnm_p 映射且无一
-覆盖本批先修点，故逐点语义核对，见下表）。下述 9 条边因先修点在
-规范集内无单一对应 KU 而未写入——不编造 id，等 Soffy 裁决
-（1:N 扇出／新建节级规范点／放弃）：
-
-  BLOCKED（未写入）：
-  - cnm_p040 <- cnm_p291：cnm_p040「认识厘米及用厘米量」对应
-    认识厘米（cm）＋用厘米量物体长度两个规范点。
-  - cnm_p287 <- cnm_p028：cnm_p028「数数、数的组成」对应
-    数数：数到100＋数的组成：几十几的组成两个规范点。
-  - cnm_p291 <- cnm_p009：cnm_p009「10以内数的比较」对应
-    比大小（5以内）＋比大小（6～9）两个规范点。
+9 条上游边扇出映射（dependent <- prerequisite，微点均取自规范集）：
+  - cnm_p040 <- cnm_p291：扇出在 dependent 侧。cnm_p040「认识厘米
+    及用厘米量」对应认识厘米（cm）＋用厘米量物体长度两个微点，
+    两者先修均为 cnm_p291「长短、高矮的比较」新 HUJIAO 点。
+  - cnm_p287 <- cnm_p028：cnm_p028「数数、数的组成」展开为
+    数数：数到100＋数的组成：几十几的组成。
+  - cnm_p291 <- cnm_p009：cnm_p009「10以内数的比较」展开为
+    比大小（5以内）＋比大小（6～9）。
   - cnm_p293 <- cnm_p033：cnm_p033「笔算加法」在 G1 无单一规范点，
-    内容分在两位数加一位数／两位数（进位／不进位）等多个微点。
-  - cnm_p293 <- cnm_p034：cnm_p034「笔算减法」同上。
-  - cnm_p294 <- cnm_p111：cnm_p111「常见数量关系」对应
-    单价、数量与总价的关系＋速度、时间与路程的关系两个规范点。
-  - cnm_p295 <- cnm_p096：cnm_p096「亿以内数的认识」对应
-    亿以内数的读法＋亿以内数的写法＋数位顺序表＋十进制计数法。
-  - cnm_p297 <- cnm_p034：同 cnm_p034。
-  - cnm_p298 <- cnm_p268：cnm_p268「解决连续两问的问题」在 G2
-    无对应规范点（G2 下两步乘除应用题是倍数结构，G3 两步问题跨年级）。
+    展开为非口算层两位数加法微点：两位数加一位数（不进位／进位）、
+    两位数加两位数（不进位）、两位数加整十数、两位数加减一位数
+    （进位退位）、两位数加减两位数（进位退位）。
+  - cnm_p293 <- cnm_p034：cnm_p034「笔算减法」同层展开。规范集内
+    纯减法微点只有口算命名层，非口算层覆盖减法的只有两位数加减
+    一位数（进位退位）＋两位数加减两位数（进位退位）两点（与
+    cnm_p033 展开集重叠两点，落边去重后幻方共 6 条先修）。
+  - cnm_p294 <- cnm_p111：cnm_p111「常见数量关系」展开为
+    单价、数量与总价的关系＋速度、时间与路程的关系。
+  - cnm_p295 <- cnm_p096：cnm_p096「亿以内数的认识」展开为
+    亿以内数的读法＋亿以内数的写法＋数位顺序表＋十进制计数法
+    （数位顺序表取 G4 同名点；另有「数位顺序表（个级、万级、
+    亿级）」近重复点未取，内容等价）。
+  - cnm_p297 <- cnm_p034：同 cnm_p034 展开集两点。
+  - cnm_p298 <- cnm_p268：cnm_p268「解决连续两问的问题」在规范集
+    无同名点。G3「用乘除法解决两步问题」跨年级会新增年级逆序，
+    G2 下「两步乘除应用题」是倍数结构且学期晚于 dependent；
+    取 G2 上「乘除法解决实际问题」（先求总数再平均分，前一问
+    答案喂后一问，即连续两问结构）单点承接。
+
+包文件侧同步：上述 21 条边已写入对应 dependent 的 prerequisites
+（包源边 1,593 -> 1,614）；本脚本负责 mneme_test 的 prereq_edge。
 
 幂等：ON CONFLICT (ku_id, prerequisite_ku_id) DO NOTHING，重复跑
 新插入 0。默认 dry-run 只对账；--apply 才写库，且目标库名必须是
@@ -145,10 +154,146 @@ EDGES: list[tuple[str, str, str, str]] = [
         "hard",
         "学习「表内乘、除法综合运用」需要先掌握「用7～9的乘法口诀求商」。",
     ),
+    # ── 2026-12-11 批准的 9 条上游边 1:N 扇出（21 条落边）──
+    # cnm_p040 <- cnm_p291（dependent 侧扇出）
+    (
+        "RENJIAO-G2-MATH-S-ku-认识厘米-cm",
+        "HUJIAO-G1-MATH-X-ku-长短-高矮的比较",
+        "hard",
+        "学习「认识厘米」需要先掌握「长短、高矮的比较」。",
+    ),
+    (
+        "RENJIAO-G2-MATH-S-ku-用厘米量物体长度",
+        "HUJIAO-G1-MATH-X-ku-长短-高矮的比较",
+        "hard",
+        "学习「用厘米量物体长度」需要先掌握「长短、高矮的比较」。",
+    ),
+    # cnm_p287 <- cnm_p028
+    (
+        "HUJIAO-G2-MATH-X-ku-读钟面上的时刻",
+        "RENJIAO-G1-MATH-X-ku-数数-数到100",
+        "hard",
+        "学习「读钟面上的时刻」需要先掌握「数数：数到100」。",
+    ),
+    (
+        "HUJIAO-G2-MATH-X-ku-读钟面上的时刻",
+        "RENJIAO-G1-MATH-X-ku-数的组成-几十几的组成",
+        "hard",
+        "学习「读钟面上的时刻」需要先掌握「数的组成：几十几的组成」。",
+    ),
+    # cnm_p291 <- cnm_p009
+    (
+        "HUJIAO-G1-MATH-X-ku-长短-高矮的比较",
+        "RENJIAO-G1-MATH-S-ku-比大小-5以内",
+        "hard",
+        "学习「长短、高矮的比较」需要先掌握「比大小（5以内）」。",
+    ),
+    (
+        "HUJIAO-G1-MATH-X-ku-长短-高矮的比较",
+        "RENJIAO-G1-MATH-S-ku-比大小-6-9",
+        "hard",
+        "学习「长短、高矮的比较」需要先掌握「比大小（6～9）」。",
+    ),
+    # cnm_p293 <- cnm_p033 ＋ cnm_p034（展开集重叠两点，去重后 6 条）
+    (
+        "HUJIAO-G2-MATH-S-ku-幻方",
+        "RENJIAO-G1-MATH-X-ku-两位数加一位数-不进位",
+        "hard",
+        "学习「幻方」需要先掌握「两位数加一位数（不进位）」。",
+    ),
+    (
+        "HUJIAO-G2-MATH-S-ku-幻方",
+        "RENJIAO-G1-MATH-X-ku-两位数加一位数-进位",
+        "hard",
+        "学习「幻方」需要先掌握「两位数加一位数（进位）」。",
+    ),
+    (
+        "HUJIAO-G2-MATH-S-ku-幻方",
+        "RENJIAO-G1-MATH-X-ku-两位数加两位数-不进位",
+        "hard",
+        "学习「幻方」需要先掌握「两位数加两位数（不进位）」。",
+    ),
+    (
+        "HUJIAO-G2-MATH-S-ku-幻方",
+        "RENJIAO-G1-MATH-X-ku-两位数加整十数",
+        "hard",
+        "学习「幻方」需要先掌握「两位数加整十数」。",
+    ),
+    (
+        "HUJIAO-G2-MATH-S-ku-幻方",
+        "RENJIAO-G1-MATH-X-ku-两位数加减一位数-进位退位",
+        "hard",
+        "学习「幻方」需要先掌握「两位数加减一位数（进位退位）」。",
+    ),
+    (
+        "HUJIAO-G2-MATH-S-ku-幻方",
+        "RENJIAO-G1-MATH-X-ku-两位数加减两位数-进位退位",
+        "hard",
+        "学习「幻方」需要先掌握「两位数加减两位数（进位退位）」。",
+    ),
+    # cnm_p294 <- cnm_p111
+    (
+        "HUJIAO-G4-MATH-S-ku-树状算图与正推逆推",
+        "RENJIAO-G4-MATH-S-ku-单价-数量与总价的关系",
+        "hard",
+        "学习「树状算图与正推逆推」需要先掌握「单价、数量与总价的关系」。",
+    ),
+    (
+        "HUJIAO-G4-MATH-S-ku-树状算图与正推逆推",
+        "RENJIAO-G4-MATH-S-ku-速度-时间与路程的关系",
+        "hard",
+        "学习「树状算图与正推逆推」需要先掌握「速度、时间与路程的关系」。",
+    ),
+    # cnm_p295 <- cnm_p096
+    (
+        "HUJIAO-G5-MATH-S-ku-自然数",
+        "RENJIAO-G4-MATH-S-ku-亿以内数的读法",
+        "hard",
+        "学习「自然数」需要先掌握「亿以内数的读法」。",
+    ),
+    (
+        "HUJIAO-G5-MATH-S-ku-自然数",
+        "RENJIAO-G4-MATH-S-ku-亿以内数的写法",
+        "hard",
+        "学习「自然数」需要先掌握「亿以内数的写法」。",
+    ),
+    (
+        "HUJIAO-G5-MATH-S-ku-自然数",
+        "RENJIAO-G4-MATH-S-ku-数位顺序表",
+        "hard",
+        "学习「自然数」需要先掌握「数位顺序表」。",
+    ),
+    (
+        "HUJIAO-G5-MATH-S-ku-自然数",
+        "RENJIAO-G4-MATH-S-ku-十进制计数法",
+        "hard",
+        "学习「自然数」需要先掌握「十进制计数法」。",
+    ),
+    # cnm_p297 <- cnm_p034
+    (
+        "HUJIAO-G1-MATH-X-ku-100以内加-减法综合运用",
+        "RENJIAO-G1-MATH-X-ku-两位数加减一位数-进位退位",
+        "hard",
+        "学习「100 以内加、减法综合运用」需要先掌握「两位数加减一位数（进位退位）」。",
+    ),
+    (
+        "HUJIAO-G1-MATH-X-ku-100以内加-减法综合运用",
+        "RENJIAO-G1-MATH-X-ku-两位数加减两位数-进位退位",
+        "hard",
+        "学习「100 以内加、减法综合运用」需要先掌握「两位数加减两位数（进位退位）」。",
+    ),
+    # cnm_p298 <- cnm_p268
+    (
+        "HUJIAO-G2-MATH-S-ku-表内乘-除法综合运用",
+        "RENJIAO-G2-MATH-S-ku-乘除法解决实际问题",
+        "hard",
+        "学习「表内乘、除法综合运用」需要先掌握「乘除法解决实际问题」。",
+    ),
 ]
 
-# 上游 25 条中未写入的 9 条（dependent pansgo id, prerequisite pansgo id）
-BLOCKED: list[tuple[str, str]] = [
+# 2026-12-11 批准扇出的 9 条上游边（dependent pansgo id,
+# prerequisite pansgo id）；已全部展开进 EDGES，无 blocked 残留。
+FANOUT: list[tuple[str, str]] = [
     ("cnm_p040", "cnm_p291"),
     ("cnm_p287", "cnm_p028"),
     ("cnm_p291", "cnm_p009"),
@@ -182,9 +327,9 @@ def main() -> None:
 
     pairs = [(ku, pre) for ku, pre, _, _ in EDGES]
     assert len(pairs) == len(set(pairs)), "边内部有重复对"
-    assert not (set(pairs) & {(k, p) for k, p in BLOCKED}), "写入表含 blocked 边"
-    assert len(EDGES) + len(BLOCKED) == 25, "上游 25 条对不上（16 写入＋9 blocked）"
-    assert all(s == "hard" for _, _, s, _ in EDGES), "本批 16 条全为 hard"
+    assert len(EDGES) == 37, "16 条直映射＋21 条扇出落边应为 37"
+    assert len(FANOUT) == 9, "扇出上游边应为 9 条"
+    assert all(s == "hard" for _, _, s, _ in EDGES), "本批 37 条全为 hard"
 
     # 两端 id 必须都在规范集内（防编造 id 落库）
     from services.prereq_workbench import load_canonical_set
@@ -197,10 +342,10 @@ def main() -> None:
     ]
     if missing:
         raise SystemExit(f"端点不在规范集内，拒绝写入：{missing}")
-    print(f"规范集 KU {len(canon.units)}，待写边 {len(EDGES)}，blocked {len(BLOCKED)}")
+    print(f"规范集 KU {len(canon.units)}，待写边 {len(EDGES)}，扇出上游边 {len(FANOUT)}")
 
     url = _assert_test_db(args.database_url) if args.database_url else ""
-    report: dict = {"edges_proposed": len(EDGES), "blocked": len(BLOCKED)}
+    report: dict = {"edges_proposed": len(EDGES), "fanout_upstream": len(FANOUT)}
     if not url:
         if args.apply:
             raise SystemExit("未提供 --database-url / TEST_DATABASE_URL")

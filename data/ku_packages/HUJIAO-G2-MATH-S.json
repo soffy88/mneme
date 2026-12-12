@@ -27,7 +27,14 @@
       "cluster_id": "HUJIAO-G2-MATH-S-kc-综合与实践-数学广场",
       "name": "幻方",
       "description": "三阶幻方每行每列每条对角线三数之和相等，据已知数填空格。",
-      "prerequisites": [],
+      "prerequisites": [
+        "RENJIAO-G1-MATH-X-ku-两位数加一位数-不进位",
+        "RENJIAO-G1-MATH-X-ku-两位数加一位数-进位",
+        "RENJIAO-G1-MATH-X-ku-两位数加两位数-不进位",
+        "RENJIAO-G1-MATH-X-ku-两位数加整十数",
+        "RENJIAO-G1-MATH-X-ku-两位数加减一位数-进位退位",
+        "RENJIAO-G1-MATH-X-ku-两位数加减两位数-进位退位"
+      ],
       "related_kus": [],
       "difficulty": 0.3,
       "exam_frequency": "mid",
@@ -50,7 +57,8 @@
       "name": "表内乘、除法综合运用",
       "description": "全册综合点：表内乘除法，乘法口诀求积求商，连续两问与先规划总量的问题。",
       "prerequisites": [
-        "RENJIAO-G2-MATH-S-ku-用7-9的乘法口诀求商"
+        "RENJIAO-G2-MATH-S-ku-用7-9的乘法口诀求商",
+        "RENJIAO-G2-MATH-S-ku-乘除法解决实际问题"
       ],
       "related_kus": [],
       "difficulty": 0.4,

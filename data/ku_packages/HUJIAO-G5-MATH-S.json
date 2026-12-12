@@ -22,7 +22,11 @@
       "name": "自然数",
       "description": "0、1、2、3……都是自然数，0是最小的自然数，没有最大的自然数。",
       "prerequisites": [
-        "RENJIAO-G1-MATH-S-ku-0的认识和加-减法"
+        "RENJIAO-G1-MATH-S-ku-0的认识和加-减法",
+        "RENJIAO-G4-MATH-S-ku-亿以内数的读法",
+        "RENJIAO-G4-MATH-S-ku-亿以内数的写法",
+        "RENJIAO-G4-MATH-S-ku-数位顺序表",
+        "RENJIAO-G4-MATH-S-ku-十进制计数法"
       ],
       "related_kus": [],
       "difficulty": 0.3,

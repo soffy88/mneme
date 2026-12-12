@@ -22,7 +22,9 @@
       "name": "读钟面上的时刻",
       "description": "能读接近整时/半时及分针任意位置的时刻，分针每走1大格是5分。",
       "prerequisites": [
-        "HUJIAO-G1-MATH-X-ku-整时-半时"
+        "HUJIAO-G1-MATH-X-ku-整时-半时",
+        "RENJIAO-G1-MATH-X-ku-数数-数到100",
+        "RENJIAO-G1-MATH-X-ku-数的组成-几十几的组成"
       ],
       "related_kus": [],
       "difficulty": 0.4,

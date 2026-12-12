@@ -21,7 +21,10 @@
       "cluster_id": "HUJIAO-G4-MATH-S-kc-综合与实践-整数的四则运算与应用题",
       "name": "树状算图与正推逆推",
       "description": "用树状算图表示连续几步运算，正推与逆推，把文字叙述列成算式。",
-      "prerequisites": [],
+      "prerequisites": [
+        "RENJIAO-G4-MATH-S-ku-单价-数量与总价的关系",
+        "RENJIAO-G4-MATH-S-ku-速度-时间与路程的关系"
+      ],
       "related_kus": [],
       "difficulty": 0.4,
       "exam_frequency": "mid",
