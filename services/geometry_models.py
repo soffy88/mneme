@@ -60,6 +60,7 @@ from typing import Any, Collection, Mapping, Sequence
 
 import sympy as sp
 
+from obase.sympy_runtime import SymPyRuntime
 from oprim.solid_geometry import (
     GivenPoint,
     body_topology,
@@ -109,6 +110,29 @@ def _close(a: float, b: float, tol: float = 1e-9) -> bool:
     return abs(a - b) <= tol + tol * abs(b)
 
 
+_runtime = SymPyRuntime()
+
+
+def _parse_exact_str(value: str) -> sp.Expr:
+    """Parse an exact-value string through the sandboxed SymPy runtime.
+
+    S0-W5 discipline: bare sympy.sympify() on a string is eval-equivalent,
+    and dims can arrive via caller-supplied state, so every string parse
+    goes through obase SymPyRuntime (AST whitelist + timeout), same as
+    math_grade. Fail-closed: any parse failure raises ValueError.
+    """
+    result = _runtime.evaluate_auto(value, simplify_result=False)
+    if not result.success or result.value is None:
+        raise ValueError(f"not an exact number: {value!r}")
+    # The runtime evaluates with Python semantics, so "1/3" arrives as a
+    # Float; nsimplify(rational=True) restores the exact Rational that
+    # sympify would have produced. Free symbols are not exact numbers.
+    exact = sp.nsimplify(result.value, [sp.sqrt(2), sp.sqrt(3)], rational=True)
+    if exact.free_symbols:
+        raise ValueError(f"not an exact number: {value!r}")
+    return sp.simplify(exact)
+
+
 def _exact(value: object) -> sp.Expr:
     """Parse an exact number (int/float/str) into a sympy expression."""
     if isinstance(value, bool):
@@ -116,7 +140,7 @@ def _exact(value: object) -> sp.Expr:
     if isinstance(value, (int, float)):
         return sp.nsimplify(float(value), [sp.sqrt(2), sp.sqrt(3)])
     if isinstance(value, str) and value.strip():
-        return sp.simplify(sp.sympify(value))
+        return _parse_exact_str(value.strip())
     raise ValueError(f"not an exact number: {value!r}")
 
 
@@ -287,7 +311,7 @@ def solve_geometry_model(
     if definition is None:
         raise ValueError(f"unknown geometry model: {model_name!r}")
     exact_dims = {
-        name: _exact(dims[name]) if dims and name in dims else sp.sympify(val)
+        name: _exact(dims[name]) if dims and name in dims else _exact(val)
         for name, val in definition.dims.items()
     }
     points = _build_points(definition, exact_dims)
@@ -304,7 +328,7 @@ def solve_geometry_model(
         "exact_latex": latex_expr(exact),
         "value": float(exact),
         "float_recomputed": float(recomputed),
-        "expected_exact": sp.sympify(definition.expected_exact),
+        "expected_exact": _exact(definition.expected_exact),
         "points": {n: [float(p[i]) for i in range(3)] for n, p in points.items()},
         "three_points": to_three_coords(points),
         "topology": body_topology(definition.body),
@@ -363,7 +387,7 @@ class GeometryTruthModel(TruthModel):
         dims = {
             name: _exact(config[name].value)  # type: ignore[union-attr]
             if name in config and isinstance(config[name], TaggedNumber)
-            else sp.sympify(val)
+            else _exact(val)
             for name, val in self.definition.dims.items()
         }
         return self._state_from_dims(dims)
@@ -374,8 +398,8 @@ class GeometryTruthModel(TruthModel):
         kind = action.get("action")
         if kind == "reset":
             dims = {
-                name: sp.sympify(val) for name, val in state.get("dims", {}).items()
-            } or {name: sp.sympify(val) for name, val in self.definition.dims.items()}
+                name: _exact(val) for name, val in state.get("dims", {}).items()
+            } or {name: _exact(val) for name, val in self.definition.dims.items()}
             return self._state_from_dims(dims)
         if kind == "select":
             point = action.get("point")
@@ -388,7 +412,7 @@ class GeometryTruthModel(TruthModel):
         raise ImpossibleStateError(f"unsupported action {kind!r}")
 
     def derive(self, state: Mapping) -> dict:
-        dims = {name: sp.sympify(val) for name, val in state.get("dims", {}).items()}
+        dims = {name: _exact(val) for name, val in state.get("dims", {}).items()}
         points = _build_points(self.definition, dims)
         exact = _exact_value(self.definition, points)
         return {
@@ -410,10 +434,7 @@ class GeometryTruthModel(TruthModel):
         first_point = next(
             iter(
                 self._state_from_dims(
-                    {
-                        name: sp.sympify(val)
-                        for name, val in self.definition.dims.items()
-                    }
+                    {name: _exact(val) for name, val in self.definition.dims.items()}
                 )["points"]
             )
         )
@@ -484,7 +505,7 @@ def run_geometry_invariant_checks(
             f"exact {exact!r} vs float recomputation {recomputed!r}",
         )
     )
-    want = float(sp.sympify(model.definition.expected_exact))
+    want = float(_exact(model.definition.expected_exact))
     checks.append(
         InvariantCheck(
             "expected_exact",
