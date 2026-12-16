@@ -1,0 +1,105 @@
+{
+  "textbook": {
+    "id": "HUJIAO-G1-MATH-S",
+    "subject": "math",
+    "grade": "G1",
+    "edition": "沪教版",
+    "book_name": "沪教版·数学一年级上册"
+  },
+  "clusters": [
+    {
+      "id": "HUJIAO-G1-MATH-S-kc-综合与实践-20以内的加减法",
+      "name": "综合与实践-20以内的加减法",
+      "display_order": 1,
+      "description": null
+    },
+    {
+      "id": "HUJIAO-G1-MATH-S-kc-综合与实践-20以内的数",
+      "name": "综合与实践-20以内的数",
+      "display_order": 2,
+      "description": null
+    },
+    {
+      "id": "HUJIAO-G1-MATH-S-kc-第6单元-复习与关联",
+      "name": "第6单元-复习与关联",
+      "display_order": 3,
+      "description": null
+    }
+  ],
+  "units": [
+    {
+      "id": "HUJIAO-G1-MATH-S-ku-20以内加减法表的整理",
+      "textbook_id": "HUJIAO-G1-MATH-S",
+      "cluster_id": "HUJIAO-G1-MATH-S-kc-综合与实践-20以内的加减法",
+      "name": "20以内加减法表的整理",
+      "description": "把20以内进位加法整理成表，发现规律，借助加减互逆整理减法算式。",
+      "prerequisites": [
+        "RENJIAO-G1-MATH-S-ku-5-4-3-2加几-利用交换律",
+        "RENJIAO-G1-MATH-S-ku-用加法解决实际问题-求原来有多少"
+      ],
+      "related_kus": [],
+      "difficulty": 0.3,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "concept",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": "pansgo_v5 cnm_p290; std cms-2022:1.NA.04; 沪教版 version-mapping-layer; Soffy approved 2026-12-09",
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    },
+    {
+      "id": "HUJIAO-G1-MATH-S-ku-20以内数的顺序",
+      "textbook_id": "HUJIAO-G1-MATH-S",
+      "cluster_id": "HUJIAO-G1-MATH-S-kc-综合与实践-20以内的数",
+      "name": "20以内数的顺序",
+      "description": "20以内数的先后顺序、前后数、相邻数，顺序数倒着数。",
+      "prerequisites": [
+        "RENJIAO-G1-MATH-S-ku-11-20各数的认识"
+      ],
+      "related_kus": [],
+      "difficulty": 0.3,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "concept",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": "pansgo_v5 cnm_p292; std cms-2022:1.NA.02; 沪教版 version-mapping-layer; Soffy approved 2026-12-09",
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    },
+    {
+      "id": "HUJIAO-G1-MATH-S-ku-20以内进位加法综合运用",
+      "textbook_id": "HUJIAO-G1-MATH-S",
+      "cluster_id": "HUJIAO-G1-MATH-S-kc-第6单元-复习与关联",
+      "name": "20以内进位加法综合运用",
+      "description": "全册综合点：11～20认识＋20以内进位加法，会算、会比顺序、会选有用信息解决问题。",
+      "prerequisites": [
+        "RENJIAO-G1-MATH-S-ku-5-4-3-2加几-利用交换律",
+        "RENJIAO-G1-MATH-S-ku-用加法解决实际问题-求原来有多少"
+      ],
+      "related_kus": [],
+      "difficulty": 0.4,
+      "exam_frequency": "mid",
+      "question_types": [
+        "short_answer"
+      ],
+      "ku_type": "application",
+      "curriculum_standard": null,
+      "mastery_levels": [],
+      "rich_content": null,
+      "provenance": "pansgo_v5 cnm_p296; std cms-2022:1.NA.04; 沪教版 version-mapping-layer; Soffy approved 2026-12-09",
+      "source_excerpt": null,
+      "ai_generated": true,
+      "verified": false
+    }
+  ]
+}

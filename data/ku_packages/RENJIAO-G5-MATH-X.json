@@ -740,7 +740,8 @@
       "name": "因数和倍数的定义",
       "description": "在整数除法中，如果商是整数且没有余数，除数是被除数的因数，被除数是除数的倍数。因数和倍数是相互依存的。",
       "prerequisites": [
-        "整数除法"
+        "整数除法",
+        "HUJIAO-G5-MATH-S-ku-自然数"
       ],
       "related_kus": [],
       "difficulty": 0.3,

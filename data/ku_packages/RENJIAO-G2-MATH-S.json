@@ -1055,7 +1055,8 @@
       "name": "用厘米量物体长度",
       "description": "把尺子刻度0对准物体左端，看右端对应刻度，如纸条长5厘米。",
       "prerequisites": [
-        "认识厘米（cm）"
+        "认识厘米（cm）",
+        "HUJIAO-G1-MATH-X-ku-长短-高矮的比较"
       ],
       "related_kus": [],
       "difficulty": 0.4,
@@ -1245,7 +1246,8 @@
       "name": "认识厘米（cm）",
       "description": "厘米是长度单位，1厘米大约食指宽，尺子上每一大格是1厘米。",
       "prerequisites": [
-        "统一长度单位的必要性"
+        "统一长度单位的必要性",
+        "HUJIAO-G1-MATH-X-ku-长短-高矮的比较"
       ],
       "related_kus": [],
       "difficulty": 0.3,
